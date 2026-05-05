@@ -1,0 +1,163 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 360px;
+  min-height: 480px;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.app { display: flex; flex-direction: column; min-height: 480px; }
+
+/* ── Header ── */
+.header {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.logo { font-size: 16px; font-weight: 600; color: #111; letter-spacing: -0.3px; }
+.subtitle { font-size: 12px; color: #999; }
+
+/* ── Main ── */
+.main { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Upload Zone ── */
+.upload-zone {
+  border: 1.5px dashed #d0d0d0;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-zone:hover, .upload-zone.dragging {
+  border-color: #4f7ef8;
+  background: #f5f8ff;
+}
+.upload-icon { font-size: 32px; margin-bottom: 10px; }
+.upload-title { font-size: 14px; font-weight: 500; color: #333; margin-bottom: 6px; }
+.upload-hint { font-size: 12px; color: #aaa; }
+
+/* ── Parsing State ── */
+.parsing-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 50px 0; gap: 14px;
+}
+.spinner {
+  width: 28px; height: 28px;
+  border: 2.5px solid #e8e8e8;
+  border-top-color: #4f7ef8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.parsing-text { font-size: 13px; color: #888; }
+
+/* ── Resume Card ── */
+.resume-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.card-section {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.card-section:last-child { border-bottom: none; }
+.section-label {
+  font-size: 11px; font-weight: 600;
+  color: #4f7ef8; letter-spacing: 0.04em;
+  margin-bottom: 8px; text-transform: uppercase;
+}
+.field-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 3px 0;
+}
+.field-key { font-size: 12px; color: #999; flex-shrink: 0; }
+.field-val { font-size: 13px; color: #222; text-align: right; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Fill Button ── */
+.fill-btn {
+  width: 100%; padding: 13px;
+  background: #4f7ef8; color: #fff;
+  border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.fill-btn:hover:not(:disabled) { background: #3a67e0; }
+.fill-btn:active:not(:disabled) { transform: scale(0.98); }
+.fill-btn--success { background: #34c759; }
+.fill-btn--error   { background: #ff3b30; font-size: 13px; }
+.fill-btn:disabled { cursor: default; }
+
+/* ── Clear Button ── */
+.clear-btn {
+  width: 100%; padding: 9px;
+  background: none; color: #aaa;
+  border: 1px solid #e8e8e8; border-radius: 8px;
+  font-size: 13px; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.clear-btn:hover { color: #ff3b30; border-color: #ff3b30; }
+
+/* ── Header icon button (settings gear) ── */
+.icon-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 15px; color: #bbb; padding: 2px 4px;
+  line-height: 1; transition: color 0.2s;
+}
+.icon-btn:hover { color: #555; }
+.header-settings { margin-left: auto; }
+
+/* ── Settings Panel ── */
+.settings-panel {
+  flex: 1; display: flex; flex-direction: column;
+}
+.settings-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid #f0f0f0;
+}
+.settings-title { font-size: 14px; font-weight: 600; color: #111; }
+.settings-body { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+.settings-footer { padding: 12px 20px 16px; }
+
+.settings-group { display: flex; flex-direction: column; gap: 6px; }
+.settings-label { font-size: 12px; font-weight: 500; color: #555; }
+.optional { font-weight: 400; color: #aaa; margin-left: 4px; }
+
+.radio-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #333; cursor: pointer;
+}
+.radio-item input[type="radio"] { accent-color: #4f7ef8; }
+
+.tag {
+  display: inline-block; font-size: 10px; padding: 1px 5px;
+  background: #eef2ff; color: #4f7ef8; border-radius: 3px;
+  margin-left: 4px; font-weight: 500;
+}
+.tag--free { background: #edfaf1; color: #34c759; }
+
+.settings-select,
+.settings-input {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid #e0e0e0; border-radius: 8px;
+  font-size: 13px; color: #222; background: #fafafa;
+  outline: none; transition: border-color 0.2s;
+}
+.settings-select:focus,
+.settings-input:focus { border-color: #4f7ef8; background: #fff; }
+
+.save-btn {
+  width: 100%; padding: 11px;
+  background: #4f7ef8; color: #fff;
+  border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s;
+}
+.save-btn:hover { background: #3a67e0; }
